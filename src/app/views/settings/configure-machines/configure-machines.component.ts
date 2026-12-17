@@ -172,6 +172,12 @@ export class ConfigureMachinesComponent implements OnInit, OnDestroy {
     private dashboardRefreshService: DashboardRefreshService
   ) {}
 
+  // SSA users see Segment / District / Mandal instead of Zone / Ward / Beat
+  isSSALogin(): boolean { return this.commonDataService.isSSALogin(); }
+  zoneLabel(): string { return this.commonDataService.getZoneLabel(); }
+  wardLabel(): string { return this.commonDataService.getWardLabel(); }
+  beatLabel(): string { return this.commonDataService.getBeatLabel(); }
+
   ngOnInit() {
     if (
       this.commonDataService.merchantId === null ||

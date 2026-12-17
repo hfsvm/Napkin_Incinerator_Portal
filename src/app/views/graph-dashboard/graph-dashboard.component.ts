@@ -117,6 +117,18 @@ machines: any[] = []; // Will store machine data
     private location: Location
   ) { }
 
+  // SSA users see Segment / District / Mandal instead of Zone / Ward / Beat
+  isSSALogin(): boolean { return this.commonDataService.isSSALogin(); }
+  zoneLabel(): string { return this.commonDataService.getZoneLabel(); }
+  wardLabel(): string { return this.commonDataService.getWardLabel(); }
+  beatLabel(): string { return this.commonDataService.getBeatLabel(); }
+  levelLabel(viewType: string): string {
+    if (viewType === 'zone') return this.zoneLabel();
+    if (viewType === 'ward') return this.wardLabel();
+    if (viewType === 'beat') return this.beatLabel();
+    return viewType.charAt(0).toUpperCase() + viewType.slice(1);
+  }
+
 
   
   
@@ -1178,9 +1190,9 @@ generatePopupHTML1(machine: any): string {
       <p><strong>Machine ID:</strong> ${machine.machineId}</p>
       <p><strong>State:</strong> ${machine.level1 || 'N/A'}</p>
       <p><strong>District:</strong> ${machine.level2 || 'N/A'}</p>
-      <p><strong>Zone:</strong> ${machine.zone || 'N/A'}</p>
-      <p><strong>Ward:</strong> ${machine.ward || 'N/A'}</p>
-      <p><strong>Beat:</strong> ${machine.beat || 'N/A'}</p>
+      <p><strong>${this.zoneLabel()}:</strong> ${machine.zone || 'N/A'}</p>
+      ${this.isSSALogin() ? "" : `<p><strong>Ward:</strong> ${machine.ward || 'N/A'}</p>`}
+      <p><strong>${this.beatLabel()}:</strong> ${machine.beat || 'N/A'}</p>
       <p><strong>Status:</strong> ${machine.status || 'N/A'}</p>
       <p><strong>Stock Status:</strong> ${stockStatusText}</p>
       <p><strong>Burning Status:</strong> ${burningStatusText}</p>
@@ -1269,7 +1281,7 @@ generatePopupHTML1(machine: any): string {
       markerElement.style.justifyContent = 'center';
       
       // Add text label - capitalize the first letter of viewType
-      const viewTypeCapitalized = viewType.charAt(0).toUpperCase() + viewType.slice(1);
+      const viewTypeCapitalized = this.levelLabel(viewType);
       markerElement.textContent = `${viewTypeCapitalized}: ${groupName}`;
 
       // Calculate statistics for this group
@@ -1513,9 +1525,9 @@ generatePopupHTML(machine: any): string {
         <p style="margin: 3px 0;"><strong>Machine ID:</strong> ${machine.machineId}</p>
         <p style="margin: 3px 0;"><strong>State:</strong> ${machine.level1 || 'N/A'}</p>
         <p style="margin: 3px 0;"><strong>District:</strong> ${machine.level2 || 'N/A'}</p>
-        <p style="margin: 3px 0;"><strong>Zone:</strong> ${machine.zone || 'N/A'}</p>
-        <p style="margin: 3px 0;"><strong>Ward:</strong> ${machine.ward || 'N/A'}</p>
-        <p style="margin: 3px 0;"><strong>Beat:</strong> ${machine.beat || 'N/A'}</p>
+        <p style="margin: 3px 0;"><strong>${this.zoneLabel()}:</strong> ${machine.zone || 'N/A'}</p>
+        ${this.isSSALogin() ? "" : `<p style="margin: 3px 0;"><strong>Ward:</strong> ${machine.ward || 'N/A'}</p>`}
+        <p style="margin: 3px 0;"><strong>${this.beatLabel()}:</strong> ${machine.beat || 'N/A'}</p>
         <p style="margin: 3px 0;"><strong>Status:</strong> ${machine.status || 'N/A'}</p>
         <p style="margin: 3px 0;"><strong>Stock Status:</strong> ${stockStatusText}</p>
         <p style="margin: 3px 0;"><strong>Burning Status:</strong> ${burningStatusText}</p>
@@ -1606,7 +1618,7 @@ displayAggregatedView(machines: any[], viewType: 'zone' | 'ward' | 'beat', marke
     markerElement.style.justifyContent = 'center';
     
     // Add text label - capitalize the first letter of viewType
-    const viewTypeCapitalized = viewType.charAt(0).toUpperCase() + viewType.slice(1);
+    const viewTypeCapitalized = this.levelLabel(viewType);
     markerElement.textContent = `${viewTypeCapitalized}: ${groupName}`;
 
     // Calculate statistics for this group

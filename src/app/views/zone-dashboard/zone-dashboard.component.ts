@@ -61,6 +61,12 @@ private timerSubscription!: Subscription;
     private location: Location
   ) { }
 
+  // SSA users see Segment / District / Mandal instead of Zone / Ward / Beat
+  isSSALogin(): boolean { return this.commonDataService.isSSALogin(); }
+  zoneLabel(): string { return this.commonDataService.getZoneLabel(); }
+  wardLabel(): string { return this.commonDataService.getWardLabel(); }
+  beatLabel(): string { return this.commonDataService.getBeatLabel(); }
+
   ngOnInit(): void {
     this.merchantId = this.commonDataService.merchantId ?? '';
 
@@ -410,7 +416,7 @@ ngOnDestroy(): void {
     
     const popupHTML = `
       <div class="zone-popup">
-        <h4>Zone: ${zone}</h4>
+        <h4>${this.zoneLabel()}: ${zone}</h4>
         <div class="zone-stats">
           <div><strong>Machines Installed:</strong> ${installedMachines}</div>
           <div><strong>Machines Running:</strong> ${runningMachines}</div>
@@ -470,7 +476,7 @@ ngOnDestroy(): void {
       const lng = wardMachine.wardlongitude;
       
       const markerEl = document.createElement('div');
-      markerEl.textContent = `Ward: ${wardName}`;
+      markerEl.textContent = `${this.wardLabel()}: ${wardName}`;
       markerEl.style.backgroundColor = '#2196F3';
       markerEl.style.color = 'white';
       markerEl.style.padding = '8px 12px';
@@ -504,7 +510,7 @@ ngOnDestroy(): void {
       
       const popupHTML = `
         <div class="ward-popup">
-          <h4>Ward: ${wardName}</h4>
+          <h4>${this.wardLabel()}: ${wardName}</h4>
           <div class="ward-stats">
             <div><strong>Machines Installed:</strong> ${installedMachines}</div>
             <div><strong>Machines Running:</strong> ${runningMachines}</div>
@@ -584,7 +590,7 @@ ngOnDestroy(): void {
       }
       
       const markerEl = document.createElement('div');
-      markerEl.textContent = `Beat: ${beatName}`;
+      markerEl.textContent = `${this.beatLabel()}: ${beatName}`;
       markerEl.style.backgroundColor = '#FF9800';
       markerEl.style.color = 'white';
       markerEl.style.padding = '8px 12px';
@@ -614,7 +620,7 @@ ngOnDestroy(): void {
       
       const popupHTML = `
         <div class="beat-popup">
-          <h4>Beat: ${beatName}</h4>
+          <h4>${this.beatLabel()}: ${beatName}</h4>
           <div class="beat-stats">
             <div><strong>Machines Installed:</strong> ${installedMachines}</div>
             <div><strong>Machines Running:</strong> ${runningMachines}</div>
@@ -891,9 +897,9 @@ ngOnDestroy(): void {
         <p><strong>Machine ID:</strong> ${machine.machineId}</p>
         <p><strong>State:</strong> ${machine.level1 || 'N/A'}</p>
         <p><strong>District:</strong> ${machine.level2 || 'N/A'}</p>
-        <p><strong>Zone:</strong> ${machine.zone || 'N/A'}</p>
-        <p><strong>Ward:</strong> ${machine.ward || 'N/A'}</p>
-        <p><strong>Beat:</strong> ${machine.beat || 'N/A'}</p>
+        <p><strong>${this.zoneLabel()}:</strong> ${machine.zone || 'N/A'}</p>
+        ${this.isSSALogin() ? "" : `<p><strong>Ward:</strong> ${machine.ward || "N/A"}</p>`}
+        <p><strong>${this.beatLabel()}:</strong> ${machine.beat || 'N/A'}</p>
         <p><strong>Status:</strong> ${machine.status || 'N/A'}</p>
         <p><strong>Stock Status:</strong> ${stockStatusText}</p>
         <p><strong>Burning Status:</strong> ${burningStatusText}</p>

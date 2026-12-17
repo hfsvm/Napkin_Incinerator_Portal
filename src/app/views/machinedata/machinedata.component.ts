@@ -1469,9 +1469,12 @@ this.dashboardData = {
         'Machine ID': machine.machineId,
         'MC SrNo': machine.mcSrNo || 'N/A',
         'Pcb No': machine.pcbNo || 'N/A',
-        Zone: machine.zone || 'N/A',
-        Ward: machine.ward || 'N/A',
-        Beat: machine.beat || 'N/A',
+        // SSA: Segment / District / Mandal; others: Zone / Ward / Beat
+        [this.getZoneName()]: machine.zone || 'N/A',
+        [this.getWardName()]: this.isSSALogin()
+          ? machine.level2 || machine.district || 'N/A'
+          : machine.ward || 'N/A',
+        [this.getBeatName()]: machine.beat || 'N/A',
         'Location Address': machine.address || 'N/A',
         UID: machine.uid || 'N/A',
         'Machine Type': machine.machineType || 'N/A',

@@ -385,6 +385,14 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
     return this.isSSALogin() ? 'Mandal' : 'Beat';
   }
 
+  // Label for a map grouping level ('zone' | 'ward' | 'beat'), SSA-aware
+  levelLabel(viewType: string): string {
+    if (viewType === 'zone') return this.getZoneLabel();
+    if (viewType === 'ward') return this.getWardLabel();
+    if (viewType === 'beat') return this.getBeatLabel();
+    return viewType.charAt(0).toUpperCase() + viewType.slice(1);
+  }
+
   // ✅ Auto-select all options ONLY for SSA users
   autoSelectAllOptionsForSSA(): void {
     // Only proceed if user is SSA
@@ -836,6 +844,17 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
 
   /*start*/
 
+  // Status filter keys are '1' (Online) / '2' (Offline), but the API returns
+  // machine.status as text ("Online"/"Offline"), so compare on the label.
+  private machineStatusMatches(selected: any[], status: any): boolean {
+    const labels: Record<string, string> = { '1': 'online', '2': 'offline' };
+    const actual = String(status ?? '').trim().toLowerCase();
+    return selected.some((key) => {
+      const k = String(key).trim().toLowerCase();
+      return k === actual || labels[k] === actual;
+    });
+  }
+
   updateMap(): void {
     console.log(`🔄 updateMap() called! Current view: ${this.selectedMapView}`);
 
@@ -890,10 +909,10 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
         selectedMachines.includes(machine.machineId);
       const stockMatch =
         selectedStockStatuses.length === 0 ||
-        selectedStockStatuses.includes(machine.stockStatus);
+        selectedStockStatuses.map(String).includes(String(machine.stockStatus));
       const statusMatch =
         selectedMachineStatuses.length === 0 ||
-        selectedMachineStatuses.includes(machine.status);
+        this.machineStatusMatches(selectedMachineStatuses, machine.status);
       const burnMatch =
         selectedBurnStatuses.length === 0 ||
         selectedBurnStatuses.includes(machine.burnStatus);
@@ -1041,8 +1060,7 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
       markerElement.style.justifyContent = 'center';
 
       // Add text label - capitalize the first letter of viewType
-      const viewTypeCapitalized =
-        viewType.charAt(0).toUpperCase() + viewType.slice(1);
+      const viewTypeCapitalized = this.levelLabel(viewType);
       // markerElement.textContent = groupName;
       markerElement.textContent = `${viewTypeCapitalized}: ${groupName}`;
 
@@ -1259,8 +1277,7 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
       markerElement.style.justifyContent = 'center';
 
       // Add text label - capitalize the first letter of viewType
-      const viewTypeCapitalized =
-        viewType.charAt(0).toUpperCase() + viewType.slice(1);
+      const viewTypeCapitalized = this.levelLabel(viewType);
       markerElement.textContent = `${viewTypeCapitalized}: ${groupName}`;
 
       const installedMachines = groupMachines.length;
@@ -1574,12 +1591,12 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
       // STOCK STATUS filtering
       const stockMatch =
         selectedStockStatuses.length === 0 ||
-        selectedStockStatuses.includes(machine.stockStatus);
+        selectedStockStatuses.map(String).includes(String(machine.stockStatus));
 
       // MACHINE STATUS filtering
       const statusMatch =
         selectedMachineStatuses.length === 0 ||
-        selectedMachineStatuses.includes(machine.status);
+        this.machineStatusMatches(selectedMachineStatuses, machine.status);
 
       // BURN STATUS filtering
       const burnMatch =
@@ -2129,7 +2146,7 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
     <p><strong>State:</strong> ${machine.state}</p>
     <p><strong>District:</strong> ${machine.district}</p>
           <p><strong>${this.getZoneLabel()}:</strong> ${machine.zone || 'N/A'}</p>
-      <p><strong>${this.getWardLabel()}:</strong> ${machine.ward || 'N/A'}</p>
+      ${this.isSSALogin() ? "" : `<p><strong>${this.getWardLabel()}:</strong> ${machine.ward || "N/A"}</p>`}
       <p><strong>${this.getBeatLabel()}:</strong> ${machine.beat || 'N/A'}</p>
     <p><strong>Status:</strong> ${machine.status}</p>
     <p><strong>Stock Status:</strong> ${stockStatusText}</p>

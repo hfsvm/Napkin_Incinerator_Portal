@@ -545,9 +545,9 @@
               "
             >
               <!-- {{ getLastPartAfterLastComma(machine.address) || 'No Address' }} -->
-              <div>Zone: {{ machine.zone }}</div>
-              <div>Ward: {{ machine.ward }}</div>
-              <div>Beat: {{ machine.beat }}</div>
+              <div>{{ zoneLabel() }}: {{ machine.zone }}</div>
+              <div *ngIf="!isSSALogin()">{{ wardLabel() }}: {{ machine.ward }}</div>
+              <div>{{ beatLabel() }}: {{ machine.beat }}</div>
             </td>
 
             <!-- ✅ Location Address -->
