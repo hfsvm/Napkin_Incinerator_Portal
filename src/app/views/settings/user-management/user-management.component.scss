@@ -1,6 +1,6 @@
 .card {
-    max-width: 500px;
-    margin: auto;
+    max-width: 100%;
+    margin: 0;
   }
   .btn {
     min-width: 150px;
@@ -32,9 +32,9 @@
  
  
 .card {
-  width: 90%; /* Increase width */
-  max-width: 1200px; /* Set max width */
-  margin: auto; /* Center */
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
 }
  
  

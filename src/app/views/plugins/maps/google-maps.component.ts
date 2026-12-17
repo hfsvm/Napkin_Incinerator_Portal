@@ -884,11 +884,11 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
       .map((status: string) => burnStatusMapping[status])
       .filter((v) => v !== undefined);
 
-    // Filter machines based on ALL selected criteria
-    const filteredMachines = this.machines.filter((machine) => {
-      // For each filter type, if no selections are made, don't filter on that criteria
-      // If selections ARE made, machine must match at least one selected value
+    const isSSA = this.isSSALogin();
 
+    // Filter machines based on ALL selected criteria
+    // SSA users auto-select all filters, so skip filtering entirely
+    const filteredMachines = isSSA ? [...this.machines] : this.machines.filter((machine) => {
       const stateMatch =
         selectedStates.length === 0 ||
         (machine.state && selectedStates.includes(machine.state));
@@ -917,7 +917,6 @@ export class GoogleMapsComponent implements OnInit, AfterViewInit {
         selectedBurnStatuses.length === 0 ||
         selectedBurnStatuses.includes(machine.burnStatus);
 
-      // Machine matches if it passes ALL filter criteria
       return (
         stateMatch &&
         districtMatch &&

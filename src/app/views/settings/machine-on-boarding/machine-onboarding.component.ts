@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { DataService } from '../../../service/data.service';
+import { CommonDataService } from '../../../Common/common-data.service';
 
 @Component({
   selector: 'app-machine-onboarding',
@@ -14,16 +16,15 @@ export class MachineOnboardingComponent implements OnInit {
   // Tab management - 6 tabs (removed project tab)
   activeTab: 'basic' | 'billing' | 'location' | 'gsm' | 'qrcode' | 'spring' = 'basic';
   
-  // API URLs - Using the exact URL from your curl command
-  private baseUrl = 'http://vmuat.hfsgroup.in:8080/hfs_napkinIncinerator';
-  private onboardingApi = `${this.baseUrl}/portal/machineOnBoarding`;
-  private itemFromStockApi = `${this.baseUrl}/portal/getItemDetails`; // For itemFromStockId
+  private baseUrl: string;
+  private onboardingApi: string;
+  private itemFromStockApi: string;
 
   // Onboarding data structure - MATCHING YOUR CURL PAYLOAD EXACTLY
   onboardingConfig = {
     active: 1,
     machineId: '',
-    merchantId: 'MAPL123456', // Using the merchant ID from your curl example
+    merchantId: '',
     posId: 'string', // Default from curl example
     billingInfo: {
       acId: '1', // Default from curl example
@@ -61,7 +62,7 @@ export class MachineOnboardingComponent implements OnInit {
         expireDate: '', // Will be set
         icon: 0,
         itemFromStockId: 2, // Default from curl example
-        merchantId: 'MAPL123456',
+        merchantId: '',
         item: {
           active: 0,
           category: 0,
@@ -123,9 +124,19 @@ export class MachineOnboardingComponent implements OnInit {
     spring: false
   };
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private dataService: DataService,
+    private commonDataService: CommonDataService
+  ) {
+    this.baseUrl = this.dataService.url2;
+    this.onboardingApi = `${this.baseUrl}/portal/machineOnBoarding`;
+    this.itemFromStockApi = `${this.baseUrl}/portal/getItemDetails`;
+  }
 
   ngOnInit(): void {
+    this.onboardingConfig.merchantId = this.commonDataService.merchantId || '';
+    this.onboardingConfig.springInfo.stock.merchantId = this.commonDataService.merchantId || '';
     this.initializeDates();
     this.loadItemFromStockId();
   }
@@ -600,7 +611,7 @@ export class MachineOnboardingComponent implements OnInit {
     this.onboardingConfig = {
       active: 1,
       machineId: '',
-      merchantId: 'MAPL123456',
+      merchantId: this.commonDataService.merchantId || '',
       posId: 'string',
       billingInfo: {
         acId: '1',
@@ -638,7 +649,7 @@ export class MachineOnboardingComponent implements OnInit {
           expireDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('.')[0] + 'Z',
           icon: 0,
           itemFromStockId: 2,
-          merchantId: 'MAPL123456',
+          merchantId: this.commonDataService.merchantId || '',
           item: {
             active: 0,
             category: 0,

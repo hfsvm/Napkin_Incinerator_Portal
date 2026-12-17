@@ -395,33 +395,78 @@ export class DataService {
       catchError(this.handleError)
     );
   }
-
-  // ==================== DASHBOARD METHODS ====================
-
-  getMachineDashboardSummary(queryParams: any): Observable<any> {
-    const body: any = {};
-
-    Object.keys(queryParams).forEach((key) => {
-      const value = queryParams[key];
-      if (Array.isArray(value)) {
-        body[key] = value.length > 0 ? value.join(',') : '';
-      } else {
-        body[key] = value ?? '';
-      }
-    });
-
-    const apiUrl = `${this.url1}/getMachineDashboardSummary`;
-
-    console.log('📡 Final POST Body:', body);
-    console.log('📡 Calling URL:', apiUrl);
-
-    return this.http.post(apiUrl, body, this.httpOptions).pipe(
-      timeout(60000),
-      retry(1),
-      catchError(this.handleError),
-      tap((response) => console.log('✅ POST API Response:', response))
-    );
+getMachineDashboardSummary(queryParams?: any): Observable<any> {
+  // ✅ Auto-fetch from hierarchy service
+  const merchantId = this.commonDataService.getMerchantId();
+  const projectId = this.commonDataService.getProjectId();
+  
+  if (!merchantId) {
+    console.error('❌ Merchant ID is required');
+    return throwError(() => new Error('Merchant ID is required'));
   }
+
+  // ✅ Helper function to convert array to comma-separated string
+  const formatValue = (value: any): string => {
+    if (Array.isArray(value)) {
+      return value.length > 0 ? value.join(',') : '';
+    }
+    return value ?? '';
+  };
+
+  // ✅ Build body with ONLY provided values
+  const body: any = {
+    merchantId: merchantId,
+    project: projectId?.toString() || ''
+  };
+
+  // ✅ Only add fields if they exist and have values
+  if (queryParams?.machineStatus) {
+    body.machineStatus = formatValue(queryParams.machineStatus);
+  }
+  if (queryParams?.stockStatus) {
+    body.stockStatus = formatValue(queryParams.stockStatus);
+  }
+  if (queryParams?.burnStatus) {
+    body.burnStatus = formatValue(queryParams.burnStatus);
+  }
+  if (queryParams?.state) {
+    body.state = formatValue(queryParams.state);
+  }
+  if (queryParams?.district) {
+    body.district = formatValue(queryParams.district);
+  }
+  if (queryParams?.client) {
+    body.client = formatValue(queryParams.client);
+  }
+  if (queryParams?.zone) {
+    body.zone = formatValue(queryParams.zone);
+  }
+  if (queryParams?.ward) {
+    body.ward = formatValue(queryParams.ward);
+  }
+  if (queryParams?.beat) {
+    body.beat = formatValue(queryParams.beat);
+  }
+
+  // ✅ Remove empty values
+  Object.keys(body).forEach(key => {
+    if (body[key] === '' || body[key] === null || body[key] === undefined) {
+      delete body[key];
+    }
+  });
+
+  const apiUrl = `${this.url1}/getMachineDashboardSummary`;
+
+  console.log('📡 Final POST Body:', JSON.stringify(body, null, 2));
+  console.log('📡 Calling URL:', apiUrl);
+
+  return this.http.post(apiUrl, body, this.httpOptions).pipe(
+    timeout(60000),
+    retry(1),
+    catchError(this.handleError),
+    tap((response) => console.log('✅ POST API Response:', response))
+  );
+}
 
   getConfigMachineDashboardSummary(queryParams: any): Observable<any> {
     const body: any = {};
@@ -876,7 +921,6 @@ export class DataService {
     throw new Error('Method not implemented.');
   }
 updateOnlineStatus(payload: { limit: number, merchantId: string, projectId: number }): Observable<any> {
-  // url1 is: 'https://vmuat.hfsgroup.in/hfs_napkinIncinerator/portal'
   const url = `${this.url1}/loadMachineOnlineCount`;
   
   console.log('📤 Update Online Status API CALL:', {
@@ -906,7 +950,7 @@ updateOnlineStatus(payload: { limit: number, merchantId: string, projectId: numb
 }
 
 updateStockCount(payload: any): Observable<any> {
-  const url = 'https://vmuat.hfsgroup.in/hfs_napkinIncinerator/portal/loadMachineStockCount';
+  const url = `${this.url1}/loadMachineStockCount`;
   
   const headers = new HttpHeaders({
     'accept': '*/*',

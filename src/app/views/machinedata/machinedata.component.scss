@@ -40,20 +40,20 @@
 }
 
 .card-title {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: normal;
   text-align: left;
   white-space: nowrap;
   color: black;
-  margin-bottom: 4px;
+  margin-bottom: 10px;
 }
 
 .card-text {
-  font-size: 16px;
+  font-size: 20px;
   text-align: center;
   width: 100%;
   margin-top: 5px;
-  font-weight: bold;
+  font-weight: normal;
 }
 
 /* Card body alignment */
@@ -132,9 +132,8 @@ h4.text-center {
   word-wrap: break-word;
   overflow-wrap: break-word;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  left: 50%;
+  right: 0;
   bottom: 100%;
-  transform: translateX(-50%);
   margin-bottom: 8px;
   pointer-events: none;
   line-height: 1.5;
@@ -145,8 +144,7 @@ h4.text-center {
   content: '';
   position: absolute;
   top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 15px;
   border-width: 6px;
   border-style: solid;
   border-color: rgba(0, 0, 0, 0.85) transparent transparent transparent;

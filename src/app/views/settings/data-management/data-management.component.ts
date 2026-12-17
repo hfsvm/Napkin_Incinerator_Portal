@@ -8,6 +8,7 @@ import {
 import { DataService } from '../../../service/data.service';
 import { CommonDataService } from '../../../Common/common-data.service';
 import { Router } from '@angular/router';
+import { DashboardRefreshService } from '../../../service/dashboard-refresh.service';
 
 @Component({
   selector: 'app-data-management',
@@ -108,7 +109,8 @@ export class DataManagementComponent implements OnInit {
     private commonDataService: CommonDataService,
     private dataService: DataService,
     private changeDetectorRef: ChangeDetectorRef,
-    private eRef: ElementRef
+    private eRef: ElementRef,
+    private dashboardRefreshService: DashboardRefreshService
   ) {}
 
   ngOnInit(): void {
@@ -821,7 +823,7 @@ export class DataManagementComponent implements OnInit {
     const payload = {
       limit: this.onlineStatusCount,
       merchantId: merchantId,
-      projectId: 7
+      projectId: this.commonDataService.getProjectId() || 7
     };
 
     console.log('📤 Updating online status with payload:', payload);
@@ -846,7 +848,8 @@ export class DataManagementComponent implements OnInit {
           }
           
           this.clearOnlineStatusForm();
-          
+          this.dashboardRefreshService.triggerRefresh();
+
           // Refresh the actual count from API
           setTimeout(() => {
             this.fetchCurrentActiveMachines();
@@ -900,8 +903,8 @@ export class DataManagementComponent implements OnInit {
     const payload = {
       limit: limit,
       merchantId: merchantId,
-      projectId: 7,
-      stockLevelId: stockLevelId // Target type (0=Empty, 1=Low)
+      projectId: this.commonDataService.getProjectId() || 7,
+      stockLevelId: stockLevelId
     };
 
     console.log('📤 Updating stocks with payload:', payload);
@@ -920,7 +923,8 @@ export class DataManagementComponent implements OnInit {
           this.showNotification(`✅ ${successMessage}`, 'success');
           
           this.clearStocksForm();
-          
+          this.dashboardRefreshService.triggerRefresh();
+
           // Refresh stock counts after successful update
           setTimeout(() => {
             this.fetchStockCounts();
@@ -1054,6 +1058,7 @@ export class DataManagementComponent implements OnInit {
             'success'
           );
           this.clearForm();
+          this.dashboardRefreshService.triggerRefresh();
         } else {
           this.showNotification(
             `⚠️ ${response.phrase || response.message || 'Failed to save data.'}`,

@@ -35,11 +35,12 @@
 }
 
 .card-title {
-  font-size: 16px;
-  
+  font-size: 22px;
+  font-weight: normal;
   text-align: left;
-  white-space: nowrap; /* Prevents wrapping */
+  white-space: nowrap;
   color: black;
+  margin-bottom: 8px;
 }
 
 .card-text {

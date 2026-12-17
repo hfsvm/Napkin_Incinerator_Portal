@@ -40,6 +40,12 @@ chrome-profiler-events*.json
 testem.log
 /typings
 
+# Zip files
+*.zip
+
+# Build/deployment folders
+vmuat/
+
 # System files
 .DS_Store
 Thumbs.db

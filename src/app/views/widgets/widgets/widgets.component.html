@@ -1,7 +1,7 @@
 <div class="container">
   <!-- First Card Row - Machines Stats -->
-  <div class="row clearfix mb-2">
-    <div class="col-md-3 col-sm-6 mb-3">
+  <div class="row clearfix mb-0">
+    <div class="col-md-3 col-sm-6 mb-1">
       <div class="form-group">
         <div class="card-container">
           <div class="logo-border">
@@ -20,7 +20,7 @@
       </div>
     </div>
 
-    <div class="col-md-3 col-sm-6 mb-3">
+    <div class="col-md-3 col-sm-6 mb-1">
       <div class="form-group">
         <div class="card-container active">
           <div class="logo-border">
@@ -39,7 +39,7 @@
       </div>
     </div>
 
-    <div class="col-md-3 col-sm-6 mb-3">
+    <div class="col-md-3 col-sm-6 mb-1">
       <div class="form-group">
         <div class="card-container inactive">
           <div class="logo-border">
@@ -58,7 +58,7 @@
       </div>
     </div>
 
-    <div class="col-md-3 col-sm-6 mb-3">
+    <div class="col-md-3 col-sm-6 mb-1">
       <div class="form-group">
         <div class="card-container napkins">
           <div class="logo-border">
@@ -76,12 +76,12 @@
   </div>
 
   <!-- Status Reports with Charts Section -->
-  <div class="row mt-2">
+  <div class="row mt-0">
     <!-- Machine Status Pie Chart -->
-    <div class="col-lg-6 col-md-12 mb-3">
+    <div class="col-lg-6 col-md-12 mb-0">
       <div class="card h-100">
-        <div class="card-header bg-light">
-          <h5 class="mb-0">Machine Status</h5>
+        <div class="card-header bg-light py-1">
+          <h4 class="mb-0" style="font-weight: 600;">Machine Status</h4>
         </div>
         <div class="card-body d-flex justify-content-center align-items-center">
           <div #machineChart class="d3-pie-chart"></div>
@@ -90,10 +90,10 @@
     </div>
 
     <!-- Stock Status Pie Chart (for non-SSA users) -->
-    <div class="col-lg-6 col-md-12 mb-3" *ngIf="!isSSALogin()">
+    <div class="col-lg-6 col-md-12 mb-0" *ngIf="!isSSALogin()">
       <div class="card h-100">
-        <div class="card-header bg-light">
-          <h5 class="mb-0">Stock Status</h5>
+        <div class="card-header bg-light py-1">
+          <h4 class="mb-0" style="font-weight: 600;">Stock Status</h4>
         </div>
         <div class="card-body d-flex justify-content-center align-items-center">
           <div #stockChart class="d3-pie-chart"></div>
@@ -102,10 +102,10 @@
     </div>
 
     <!-- Burning Status Pie Chart (only for SSA users) -->
-    <div class="col-lg-6 col-md-12 mb-3" *ngIf="isSSALogin()">
+    <div class="col-lg-6 col-md-12 mb-0" *ngIf="isSSALogin()">
       <div class="card h-100">
-        <div class="card-header bg-light">
-          <h5 class="mb-0">Burning Status</h5>
+        <div class="card-header bg-light py-1">
+          <h4 class="mb-0" style="font-weight: 600;">Burning Status</h4>
         </div>
         <div class="card-body d-flex justify-content-center align-items-center">
           <div #burningChart class="d3-pie-chart"></div>

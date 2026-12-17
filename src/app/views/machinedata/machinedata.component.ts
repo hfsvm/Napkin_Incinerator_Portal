@@ -1566,5 +1566,6 @@ getFormattedLocationName(machine: any): string {
             ${this.getWardName()}: ${machine.ward || 'N/A'}<br>
             ${this.getBeatName()}: ${machine.beat || 'N/A'}`;
   }
+
 }
 }

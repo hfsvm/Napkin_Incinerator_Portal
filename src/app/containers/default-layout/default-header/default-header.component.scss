@@ -138,7 +138,7 @@ body {
       margin-right: 15px;
       color: white; /* Default color for Light Mode */
       transition: color 0.3s ease-in-out;
-      padding-left: 35px;
+      margin-left: 1.5rem;
     }
     
     /* ✅ Change Moon Icon Color in Dark Mode */
@@ -199,8 +199,30 @@ body {
       font-weight: 400;   // ✅ Lighter font weight
       color: rgba(255, 255, 255, 0.7);  // ✅ Subtle color (adjust for visibility)
       align-items: center;
-      padding-left: 250px;
+      white-space: nowrap;   // keep date and time on one line
+      margin: 0 auto;        // centre it in the free space instead of a fixed 250px gap
     }
+
+  /* Small screens (or when DevTools makes the window narrow):
+     drop the items that don't fit so nothing overlaps. */
+  @media (max-width: 991.98px) {
+    .current-time { display: none; }  // date/time is the first thing to drop
+    .theme-icon { margin-left: 0.75rem; margin-right: 0; }
+  }
+
+  @media (max-width: 767.98px) {
+    .header-nav { padding-left: 0; }
+    .header-nav .nav-link { padding: 0.25rem 0.4rem; font-size: 13px; }
+  }
+
+  /* Phones: make everything a little smaller so it stays on one row */
+  @media (max-width: 575.98px) {
+    .header-nav { display: flex; }
+    .header-nav .nav-link { padding: 0.25rem; font-size: 12px; white-space: nowrap; }
+    .theme-icon { font-size: 20px; margin-left: 0.5rem; }
+    .logout-icon { margin-left: 0.5rem !important; }
+    .notification-container .notification-icon { font-size: 1.25rem; }
+  }
     .logout-icon {
       font-size: 20px;
       color: #fff;  /* White for contrast */

@@ -50,6 +50,7 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
   ) {}
 
   ngAfterContentInit(): void {
+    document.body.style.overflow = 'hidden';
     this.merchantId = this.commonDataService.merchantId;
     if (this.merchantId) {
       this.fetchDashboardData();
@@ -63,6 +64,7 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    document.body.style.overflow = '';
     if (this.refreshSubscription) this.refreshSubscription.unsubscribe();
     if (this.countdownInterval) clearInterval(this.countdownInterval);
   }
@@ -131,12 +133,15 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
             }
 
             district.zones?.forEach((zone: any) => {
-              if (zone.zone) {
+              // Only the SSA project (projectId 8) has a real zone/ward level;
+              // other projects nest a placeholder node named after the project
+              // here just to keep beats reachable, so skip recording it as a zone.
+              if (zone.zone && project.projectId === 8) {
                 zones.push(zone.zone);
               }
 
               zone.wards?.forEach((ward: any) => {
-                if (ward.ward) {
+                if (ward.ward && project.projectId === 8) {
                   wards.push(ward.ward);
                 }
 
@@ -260,8 +265,10 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
     // Clear previous chart
     d3.select(container).selectAll('*').remove();
 
-    const width = 400;
-    const height = 400;
+    const viewportHeight = window.innerHeight;
+    const chartSize = Math.floor(viewportHeight * 0.58);
+    const width = chartSize;
+    const height = chartSize;
     const radius = Math.min(width, height) / 2.5;
 
     const svg = d3
@@ -302,7 +309,7 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
 
     // Labels and connecting lines
     let smallLabelCount = 0;
-    const spacing = 16;
+    const spacing = 20;
 
     arcs.each(function (d: any) {
       const group = d3.select(this);
@@ -329,12 +336,11 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
           .style('font-weight', 'bold');
       } else {
         smallLabelCount++;
-        const direction = smallLabelCount % 2 === 0 ? -1 : 1;
-        const yOffset = (Math.ceil(smallLabelCount / 2) - 1) * spacing;
+        const xDirection = smallLabelCount % 2 === 0 ? 1 : -1;
 
         const labelPos = [
-          outerCentroid[0] + 30 * direction,
-          outerCentroid[1] + (direction === 1 ? yOffset : -yOffset),
+          outerCentroid[0] + 50 * xDirection,
+          outerCentroid[1],
         ];
 
         group
@@ -349,10 +355,11 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
           .attr('fill', 'none')
           .attr('stroke-width', 1);
 
+        const textPos = [labelPos[0] + 5 * xDirection, labelPos[1] + 2];
         group
           .append('text')
-          .attr('transform', `translate(${labelPos})`)
-          .attr('text-anchor', direction === 1 ? 'start' : 'end')
+          .attr('transform', `translate(${textPos})`)
+          .attr('text-anchor', xDirection === 1 ? 'start' : 'end')
           .attr('alignment-baseline', 'middle')
           .attr('dy', '0.35em')
           .text(labelText)
@@ -362,16 +369,21 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
       }
     });
 
-    // Color legend below the chart
-    const legend = d3
-      .select(container)
+    // Wrap SVG and legend in a flex row
+    const wrapper = d3.select(container);
+    wrapper.style('display', 'flex')
+      .style('align-items', 'center')
+      .style('justify-content', 'center')
+      .style('gap', '0px')
+      .style('margin-left', '-20px');
+
+    const legend = wrapper
       .append('div')
       .attr('class', 'd3-legend')
       .style('display', 'flex')
-      .style('justify-content', 'center')
-      .style('flex-wrap', 'wrap')
-      .style('margin-top', '10px')
-      .style('gap', '12px');
+      .style('flex-direction', 'column')
+      .style('gap', '15px')
+      .style('margin-left', '-30px');
 
     data.forEach((d) => {
       const item = legend
@@ -382,16 +394,16 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
 
       item
         .append('div')
-        .style('width', '14px')
-        .style('height', '14px')
+        .style('width', '18px')
+        .style('height', '18px')
         .style('background-color', d.color)
-        .style('margin-right', '6px')
+        .style('margin-right', '8px')
         .style('border-radius', '50%');
 
       item
         .append('span')
         .text(d.label)
-        .style('font-size', '13px')
+        .style('font-size', '16px')
         .style('color', '#333');
     });
   }

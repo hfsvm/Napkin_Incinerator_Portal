@@ -209,13 +209,13 @@ ngOnDestroy(): void {
       stockStatus: this.stockStatus,
     };
     if (this.zone) queryParams.zone = this.zone;
+    if (this.ward) queryParams.ward = this.ward;
     if (this.beat) queryParams.beat = this.beat;
     if (this.client) queryParams.client = this.client;
     if (this.district) queryParams.district = this.district;
     if (this.machineId) queryParams.machineId = this.machineId;
     if (this.project) queryParams.project = this.project;
     if (this.state) queryParams.state = this.state;
-    if (this.ward) queryParams.ward = this.ward;
 
     this.dataService.getMachineDashboardSummary(queryParams).subscribe({
       next: (response: any) => {

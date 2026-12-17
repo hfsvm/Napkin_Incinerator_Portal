@@ -26,6 +26,10 @@ export class DashboardRefreshService {
   }
   
 
+  triggerRefresh() {
+    this.refreshSubject.next();
+  }
+
   stopAutoRefresh() {
     if (this.intervalId) {
       clearInterval(this.intervalId);
