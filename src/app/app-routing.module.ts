@@ -401,7 +401,7 @@ const routes: Routes = [
           {
             path: 'advanced-management',
             component: AdvancedManagementComponent,
-            data: { title: '' },
+            data: { title: 'Advanced Configurations' },
           },
           {
             path: 'configure-machines',

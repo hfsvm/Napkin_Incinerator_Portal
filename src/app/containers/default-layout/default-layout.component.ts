@@ -1,21 +1,24 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs/operators';
 import { logoNegative, sygnet } from '../../icons/brand';
-import { INavData } from '@coreui/angular-pro'; // ✅ Import INavData
-import { navItems as allNavItems } from './_nav'; // ✅ Import all navigation items
+import { INavData, SidebarComponent } from '@coreui/angular-pro';
+import { navItems as allNavItems } from './_nav';
 
 @Component({
   selector: 'app-dashboard',
   templateUrl: './default-layout.component.html',
 })
-export class DefaultLayoutComponent implements OnInit {
+export class DefaultLayoutComponent implements OnInit, OnDestroy {
+  @ViewChild('sidebar1') sidebar!: SidebarComponent;
+
   public logoNegative = logoNegative;
   public sygnet = sygnet;
 
   public title!: string;
-  public navItems: INavData[] = []; // ✅ Explicitly define navItems type
+  public navItems: INavData[] = [];
   public activeItem: string = '';
+  private wasMobile = false;
 
   public perfectScrollbarConfig = {
     suppressScrollX: true,
@@ -24,13 +27,25 @@ export class DefaultLayoutComponent implements OnInit {
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    this.setUserNavItems(); // ✅ Set sidebar items based on role
+    this.setUserNavItems();
 
     this.router.events.subscribe(() => {
       this.activeItem = this.router.url;
     });
 
     this.titleSubscribe();
+    this.wasMobile = window.innerWidth < 992;
+  }
+
+  ngOnDestroy(): void {}
+
+  @HostListener('window:resize')
+  onResize(): void {
+    const isDesktop = window.innerWidth >= 992;
+    if (this.wasMobile && isDesktop && this.sidebar) {
+      this.sidebar.visible = true;
+    }
+    this.wasMobile = !isDesktop;
   }
 
   titleSubscribe() {

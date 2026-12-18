@@ -265,8 +265,13 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
     // Clear previous chart
     d3.select(container).selectAll('*').remove();
 
+    const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
-    const chartSize = Math.floor(viewportHeight * 0.58);
+    const containerWidth = container.parentElement?.clientWidth || viewportWidth;
+    const isMobile = viewportWidth <= 768;
+    const chartSize = isMobile
+      ? Math.min(containerWidth - 20, Math.floor(viewportHeight * 0.35))
+      : Math.floor(viewportHeight * 0.58);
     const width = chartSize;
     const height = chartSize;
     const radius = Math.min(width, height) / 2.5;
@@ -369,21 +374,24 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
       }
     });
 
-    // Wrap SVG and legend in a flex row
+    // Wrap SVG and legend in a flex column (chart on top, legend below)
     const wrapper = d3.select(container);
     wrapper.style('display', 'flex')
+      .style('flex-direction', 'column')
       .style('align-items', 'center')
       .style('justify-content', 'center')
-      .style('gap', '0px')
-      .style('margin-left', '-20px');
+      .style('gap', '5px')
+      .style('margin-left', '0px');
 
     const legend = wrapper
       .append('div')
       .attr('class', 'd3-legend')
       .style('display', 'flex')
-      .style('flex-direction', 'column')
-      .style('gap', '15px')
-      .style('margin-left', '-30px');
+      .style('flex-direction', 'row')
+      .style('flex-wrap', 'wrap')
+      .style('justify-content', 'center')
+      .style('gap', isMobile ? '8px' : '15px')
+      .style('margin-left', '0px');
 
     data.forEach((d) => {
       const item = legend
@@ -394,16 +402,16 @@ export class WidgetsComponent implements AfterContentInit, OnDestroy {
 
       item
         .append('div')
-        .style('width', '18px')
-        .style('height', '18px')
+        .style('width', isMobile ? '10px' : '12px')
+        .style('height', isMobile ? '10px' : '12px')
         .style('background-color', d.color)
-        .style('margin-right', '8px')
+        .style('margin-right', '6px')
         .style('border-radius', '50%');
 
       item
         .append('span')
         .text(d.label)
-        .style('font-size', '16px')
+        .style('font-size', isMobile ? '11px' : '13px')
         .style('color', '#333');
     });
   }

@@ -67,7 +67,7 @@
 >
   <!--app-header-->
   <app-default-header
-    class="mb-4 d-print-none header header-sticky bg-primary"
+    class="d-print-none header header-sticky bg-primary"
     position="sticky"
     sidebarId="sidebar1"
   >
@@ -75,9 +75,8 @@
   <!--app-body-->
   <div class="body flex-grow-1 px-3">
     <c-container breakpoint="lg" class="h-auto">
-      <c-row class="mb-4 d-print-none">
-        <div class="fs-2 fw-semibold">{{ title }}</div>
-        <!-- <c-breadcrumb-router></c-breadcrumb-router> -->
+      <c-row class="d-print-none" *ngIf="title" style="margin-bottom: 10px;">
+        <div style="font-size: 24px; font-weight: 600;">{{ title }}</div>
       </c-row>
       <router-outlet></router-outlet>
     </c-container>

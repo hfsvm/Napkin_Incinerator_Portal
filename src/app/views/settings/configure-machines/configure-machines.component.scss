@@ -1,55 +1,81 @@
 .fixed-card {
-  min-height: 120px;
-  max-height: 120px; /* ✅ Prevents first-row cards from expanding */
+  min-height: 100px;
+  max-height: 120px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; /* ✅ Ensures text is vertically centered */
+  justify-content: center;
   width: 100%;
   border-radius: 10px;
   transition: transform 0.2s ease-in-out;
-  padding: 15px;
-  overflow: hidden; /* ✅ Prevents extra content from affecting height */
+  padding: 0;
+  overflow: hidden;
 }
-
 
 .fixed-card:hover {
   transform: scale(1.03);
 }
 
 .icon-circle {
-  width: 50px; /* Fixed size */
-  height: 50px; /* Fixed size */
+  width: 35px;
+  height: 35px;
   background: rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 10px;
-  flex-shrink: 0; /* Prevent shrinking */
+  margin-right: 8px;
+  flex-shrink: 0;
 }
 
 .icon-style {
-  font-size: 24px; /* Fixed icon size */
+  font-size: 20px;
   color: white;
 }
 
 .card-title {
-  font-size: 22px;
-  font-weight: normal;
-  text-align: left;
-  white-space: nowrap;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
   color: black;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-text {
-  font-size: 16px;
-  text-align: center;  /* ✅ Ensures text is always centered */
+  font-size: 14px;
+  text-align: center;
   width: 100%;
-  margin-top: 5px;  /* ✅ Adds slight spacing below title */
+  margin-top: 2px;
+  font-weight: normal;
 }
 
+.card-text-wrap {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.card-value {
+  text-align: center;
+  font-size: 15px;
+  font-weight: normal;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.card-stock-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.4;
+  margin-top: auto;
+  margin-bottom: auto;
+}
 
 /* Ensure all cards take the same height */
 .row .col-lg-3 {
@@ -58,9 +84,11 @@
 
 .card-body {
   display: flex;
- 
   align-items: center;
   width: 100%;
+  padding: 8px !important;
+  overflow: hidden;
+  min-width: 0;
 }
 
 /* ✅ Center Filters and Report Title */
@@ -117,8 +145,8 @@ h4.text-center {
   background-color: #138496;
 }
 .icon-img {
-  width: 30px;  /* ✅ Adjust Icon Size */
-  height: 30px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
 }
 /* ✅ Uniform Badge Size */
@@ -201,10 +229,10 @@ h4.text-center {
   color: #000000 !important;
 }
 
-/* ✅ Adjust Icon Styling */
+/* Adjust Icon Styling */
 .icon-img {
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
 }
 

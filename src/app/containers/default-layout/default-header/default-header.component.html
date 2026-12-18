@@ -2,10 +2,21 @@
   <c-container [fluid]="true" class="d-flex justify-content-between align-items-center">
     
     <!-- ✅ Sidebar Toggle Button -->
+    <!-- Desktop: minimize to icons -->
     <button
-      class="btn btn-link text-white p-0 me-2"
+      class="btn btn-link text-white p-0 me-2 d-none d-md-block"
       cSidebarToggle="sidebar1"
       toggle="unfoldable"
+      (click)="toggleSidebar()"
+      style="font-size: 20px; text-decoration: none;"
+    >
+      <i class="fas" [ngClass]="sidebarOpen ? 'fa-chevron-left' : 'fa-chevron-right'"></i>
+    </button>
+    <!-- Mobile: show/hide sidebar -->
+    <button
+      class="btn btn-link text-white p-0 me-2 d-md-none"
+      cSidebarToggle="sidebar1"
+      toggle="visible"
       style="font-size: 20px; text-decoration: none;"
     >
       <i class="fas fa-bars"></i>
@@ -33,7 +44,8 @@
   <!-- 🔴 Notification Count Badge -->
   <span
     *ngIf="unseenCount > 0"
-    class="notification-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+    class="notification-badge position-absolute badge rounded-pill bg-danger"
+    style="top: -5px; right: -8px;"
   >
     {{ unseenCount }}
   </span>
@@ -77,8 +89,8 @@
       shape="rounded-0"
       size="xl"
       src="./assets/img/avatars/6.jpg"
-      class="p-0"
-      style="width: 48px; height: 48px; border-radius: 8px; cursor: pointer;"
+      class="p-0 header-avatar"
+      style="border-radius: 8px; cursor: pointer;"
     ></c-avatar>
 
     <div class="user-id text-light fw-bold mt-1">

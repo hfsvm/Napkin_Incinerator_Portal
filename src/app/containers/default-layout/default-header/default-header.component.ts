@@ -26,6 +26,7 @@ export class DefaultHeaderComponent implements OnInit, OnDestroy {
   public currentTime: string = '';  
   private intervalId: any; 
   public showLogoutTooltip: boolean = false;
+  public sidebarOpen: boolean = true;
   showNotifications = false;
   stockNotifications: NotificationItem[] = [];
   notificationSubscription!: Subscription;
@@ -158,6 +159,11 @@ export class DefaultHeaderComponent implements OnInit, OnDestroy {
     const seconds = now.getSeconds().toString().padStart(2, '0');
     this.currentTime = `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
   }
+
+  toggleSidebar() {
+    this.sidebarOpen = !this.sidebarOpen;
+  }
+
 
   toggleTheme() {
     this.isDarkMode = !this.isDarkMode;

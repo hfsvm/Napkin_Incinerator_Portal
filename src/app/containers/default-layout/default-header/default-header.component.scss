@@ -218,10 +218,13 @@ body {
   /* Phones: make everything a little smaller so it stays on one row */
   @media (max-width: 575.98px) {
     .header-nav { display: flex; }
-    .header-nav .nav-link { padding: 0.25rem; font-size: 12px; white-space: nowrap; }
-    .theme-icon { font-size: 20px; margin-left: 0.5rem; }
-    .logout-icon { margin-left: 0.5rem !important; }
-    .notification-container .notification-icon { font-size: 1.25rem; }
+    .header-nav .nav-link { padding: 0.15rem 0.3rem; font-size: 11px; white-space: nowrap; }
+    .theme-icon { font-size: 16px; margin-left: 0.3rem; margin-right: 0.3rem; }
+    .logout-icon { margin-left: 0.3rem !important; font-size: 16px; }
+    .notification-container .notification-icon { font-size: 1rem; }
+    c-header-nav { gap: 6px !important; }
+    .dropdown c-avatar { width: 30px !important; height: 30px !important; }
+    .user-id { font-size: 9px; }
   }
     .logout-icon {
       font-size: 20px;
@@ -261,7 +264,19 @@ body {
       padding: 8px 15px;
       font-size: 14px;
   }
-  .sidebar-brand-full, 
+  .header-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  @media (max-width: 575.98px) {
+    .header-avatar {
+      width: 30px !important;
+      height: 30px !important;
+    }
+  }
+
+  .sidebar-brand-full,
   .sidebar-brand-narrow {
     height: 28px !important;  /* Reduce logo size */
   }
@@ -300,6 +315,14 @@ body {
     font-size: 1.5rem;
     color: #fff;
   }
+
+  .notification-badge {
+    font-size: 0.6rem;
+    padding: 0.2em 0.45em;
+    transform: translate(-40%, -30%) !important;
+  }
+
+  margin-right: 10px;
 
   .notification-popover {
     position: absolute;
